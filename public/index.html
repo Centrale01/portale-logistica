@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portale Logistica & Trasporti — Centrale del Latte di Torino</title>
+  <meta name="description" content="Prenotazione degli slot di carico e scarico presso lo stabilimento della Centrale del Latte di Torino, riservata ai siti del gruppo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a2f5c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Home">
+      <img class="brand-logo" src="assets/logo-cdl-torino.png" alt="Centrale del Latte di Torino">
+      <span class="brand-text"><strong>Centrale del Latte di Torino</strong><span>Logistica & Trasporti</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#prenota">Disponibilità</a>
+      <a href="#guida">Come prenotare</a>
+      <a href="#gestisci">La mia prenotazione</a>
+      <a href="#scopo">Lo scopo</a>
+      <a href="#autore">Chi ha creato il portale</a>
+      <a class="btn btn-primary btn-sm" href="#prenota" style="color:#fff;margin-left:.5rem">Prenota uno slot</a>
+    </nav>
+  </div>
+</header>
+
+<div class="announce hidden" id="announce"><div class="wrap"><strong>Avviso:</strong> <span id="announceText"></span></div></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid"><div>
+      <span class="eyebrow">Portale interno di gruppo</span>
+      <h1>Prenota lo slot di carico e scarico</h1>
+      <p class="lead">Lo strumento con cui i siti del gruppo programmano l'arrivo dei bilici allo stabilimento di Torino: consulta la disponibilità in tempo reale, scegli giorno e fascia oraria e ricevi subito il codice di conferma.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#prenota">Verifica disponibilità</a>
+        <a class="btn btn-light" href="#guida">Guida passo per passo</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b id="factHours">—</b><span>Orario accettazione</span></div>
+        <div class="fact"><b id="factDocks">—</b><span>Baie per fascia oraria</span></div>
+        <div class="fact"><b id="factSlot">—</b><span>Durata di ogni slot</span></div>
+        <div class="fact"><b id="factNotice">—</b><span>Preavviso minimo</span></div>
+      </div>
+    </div>
+    <div class="hero-logo"><img src="assets/logo-cdl-torino.png" alt="Tapporosso – Centrale del Latte di Torino"></div></div>
+  </section>
+
+  <!-- DISPONIBILITA -->
+  <section id="prenota">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Passo 1 — Disponibilità</span>
+          <h2>Slot liberi nella settimana</h2>
+          <p class="muted" style="margin:0">Clicca su una casella verde o arancione per prenotare. I numeri indicano le baie ancora libere in quella fascia.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm" id="prevWeek" aria-label="Settimana precedente">‹ Precedente</button>
+        <span class="range" id="rangeLabel">—</span>
+        <button class="btn btn-ghost btn-sm" id="nextWeek" aria-label="Settimana successiva">Successiva ›</button>
+        <button class="btn btn-ghost btn-sm" id="thisWeek">Oggi</button>
+        <label class="sr-only" for="jumpDate">Vai alla data</label>
+        <input type="date" id="jumpDate" title="Vai a una data">
+        <div class="legend">
+          <span><i style="background:#bfe5cf"></i>Disponibile</span>
+          <span><i style="background:#f2d9a8"></i>Ultima baia</span>
+          <span><i style="background:#f3cbc5"></i>Completo</span>
+          <span><i style="background:#e3e7ed"></i>Non prenotabile</span>
+        </div>
+      </div>
+      <div class="board-wrap" id="boardWrap"><div class="board-empty">Caricamento disponibilità…</div></div>
+      <p class="small muted" style="margin-top:.8rem">La disponibilità si aggiorna in tempo reale. Gli orari sono riferiti al fuso di Roma (Europe/Rome).</p>
+    </div>
+  </section>
+
+  <!-- GUIDA -->
+  <section id="guida" class="section-alt">
+    <div class="wrap">
+      <span class="eyebrow">Guida all'uso</span>
+      <h2>Come prenotare un viaggio, passo per passo</h2>
+      <p class="lead">Bastano pochi minuti. Tieni a portata di mano le targhe dei mezzi e i dati del vettore.</p>
+      <div class="steps" style="margin-top:2rem">
+        <div class="step"><h3>Scegli la settimana</h3><p>Nella sezione <a href="#prenota">Disponibilità</a> usa i pulsanti «Precedente» / «Successiva» oppure il calendario per arrivare alla data in cui il bilico deve presentarsi allo stabilimento.</p></div>
+        <div class="step"><h3>Individua una fascia libera</h3><p>Ogni riga è una fascia oraria, ogni colonna un giorno. Verde = baie libere, arancione = resta l'ultima baia, rosso = completo, grigio = giorno chiuso o fascia non più prenotabile.</p></div>
+        <div class="step"><h3>Clicca e compila il modulo</h3><p>Indica il tipo di operazione (scarico, carico o entrambi), il sito di provenienza, il referente e un'email valida: sarà la chiave per ritrovare la prenotazione.</p></div>
+        <div class="step"><h3>Inserisci uno o più bilici</h3><p>Seleziona quanti bilici arriveranno nella stessa fascia (fino alle baie disponibili) e per ciascuno inserisci targa motrice, semirimorchio, vettore e autista.</p></div>
+        <div class="step"><h3>Conferma e salva il codice</h3><p>Premi «Conferma prenotazione»: riceverai un codice del tipo <strong>CLT-XXXX-XXXX</strong>. Stampalo, aggiungilo al calendario e comunicalo all'autista da presentare in portineria.</p></div>
+        <div class="step"><h3>Modifica o annulla</h3><p>Da <a href="#gestisci">La mia prenotazione</a> inserisci codice ed email per consultarla o annullarla. Per cambiare orario: annulla e prenota la nuova fascia, così lo slot torna disponibile ai colleghi.</p></div>
+      </div>
+
+      <div class="callout" id="occupato">
+        <div>
+          <span class="eyebrow" style="color:#b7791f">Slot occupato?</span>
+          <h3>Come prenotare a un orario differente</h3>
+          <p class="muted">Se la fascia che ti serve è rossa (completa) o un collega l'ha prenotata un attimo prima di te, il portale non permette sovrapposizioni: proprio per evitare code e attese al cancello. Ecco come procedere:</p>
+        </div>
+        <ol>
+          <li><strong>Clicca comunque sulla casella rossa:</strong> il portale ti propone automaticamente le fasce libere più vicine, nello stesso giorno e nei giorni successivi.</li>
+          <li><strong>Scegli una delle alternative</strong> proposte con un clic: il modulo si apre già impostato sul nuovo orario.</li>
+          <li><strong>Valuta di dividere i bilici:</strong> se ne mandi più di uno e la fascia ha una sola baia libera, prenotali in fasce consecutive.</li>
+          <li><strong>Passa alla settimana successiva</strong> con «Successiva ›» se la giornata è satura.</li>
+          <li><strong>Urgenza non pianificabile?</strong> Contatta direttamente la logistica di Torino: il responsabile può inserire manualmente un trasporto extra e garantirti lo slot.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTISCI -->
+  <section id="gestisci">
+    <div class="wrap" style="max-width:880px">
+      <span class="eyebrow">La mia prenotazione</span>
+      <h2>Consulta o annulla una prenotazione</h2>
+      <p class="muted">Inserisci il codice ricevuto alla conferma e l'email indicata nel modulo.</p>
+      <form class="card" id="lookupForm" style="margin-top:1.25rem">
+        <div class="grid-3" style="align-items:end">
+          <div class="field" style="margin:0"><label for="lkCode" class="req">Codice prenotazione</label><input id="lkCode" required placeholder="CLT-XXXX-XXXX" style="text-transform:uppercase"></div>
+          <div class="field" style="margin:0"><label for="lkEmail" class="req">Email</label><input id="lkEmail" type="email" required placeholder="nome@azienda.it"></div>
+          <button class="btn btn-primary" type="submit">Cerca prenotazione</button>
+        </div>
+      </form>
+      <div id="lookupResult" style="margin-top:1rem"></div>
+    </div>
+  </section>
+
+  <!-- SCOPO -->
+  <section id="scopo" class="section-alt">
+    <div class="wrap">
+      <span class="eyebrow">Lo scopo della piattaforma</span>
+      <h2>Arrivi programmati, stabilimento senza code</h2>
+      <p class="lead">Il portale ha il ruolo di facilitare e processare correttamente i trasporti diretti allo stabilimento di Torino. Ogni bilico arriva in una fascia oraria concordata e trova una baia pronta: così si evitano congestione dei piazzali, lunghe attese degli autisti e i disagi che ne derivano per la produzione, per i vettori e per il quartiere.</p>
+      <div class="benefits">
+        <div class="benefit"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-5h10l2 5h2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M9 7h6"/></svg></div><h3>Meno congestione</h3><p>Gli arrivi vengono distribuiti nell'arco della giornata in base alle baie realmente disponibili: niente più mezzi in coda all'ingresso o in sosta lungo la strada.</p></div>
+        <div class="benefit"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Tempi di attesa ridotti</h3><p>L'autista sa quando presentarsi e il magazzino sa chi sta arrivando: si riducono i tempi morti, i costi di sosta e le contestazioni con i vettori.</p></div>
+        <div class="benefit"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Più sicurezza</h3><p>Meno mezzi contemporaneamente nei piazzali significa manovre più ordinate e un ambiente di lavoro più sicuro per autisti e operatori.</p></div>
+        <div class="benefit"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Viaggi tracciati</h3><p>Ogni viaggio viene registrato con targhe, vettore e stato (arrivato, completato, non presentato): uno storico affidabile per pianificare e migliorare.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPPO -->
+  <section class="group-strip">
+    <div class="wrap">
+      <span class="eyebrow">Il nostro gruppo</span>
+      <div class="group-logos">
+        <img src="assets/logo-new-princes.jpg" alt="New Princes Group">
+        <img src="assets/logo-cdl-italia.webp" alt="Centrale del Latte d'Italia">
+        <img src="assets/logo-cdl-torino.png" alt="Centrale del Latte di Torino">
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTORE -->
+  <section id="autore">
+    <div class="wrap author">
+      <div class="author-photo logos-panel">
+        <img src="assets/logo-cdl-torino.png" alt="Centrale del Latte di Torino" class="lp-main">
+      </div>
+      <div>
+        <span class="eyebrow">Chi ha creato la piattaforma</span>
+        <h2>Ideata e realizzata da Adrian Dodita</h2>
+        <p>Il Portale Logistica & Trasporti nasce dall'esperienza quotidiana della logistica dello stabilimento di Torino. L'ha ideato e lo gestisce <strong>Adrian Dodita</strong>, responsabile Logistica e Trasporti della Centrale del Latte di Torino, con un obiettivo concreto: dare a tutti i colleghi del gruppo uno strumento semplice, gratuito e sempre disponibile per programmare i viaggi verso Torino.</p>
+        <p>Il responsabile supervisiona il planning, conferma gli arrivi e, quando serve, inserisce manualmente trasporti extra o riserva fasce orarie per garantire la continuità delle operazioni.</p>
+        <div class="signature">
+          <div class="avatar">AD</div>
+          <div><strong>Adrian Dodita</strong><br><span class="muted small">Responsabile Logistica e Trasporti — Centrale del Latte di Torino</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Centrale del Latte di Torino — Logistica & Trasporti</h4>
+        <p>Portale interno per la prenotazione degli slot di carico e scarico riservato ai siti del gruppo.</p>
+      </div>
+      <div>
+        <h4>Contatti logistica</h4>
+        <p id="footContacts">Responsabile: Adrian Dodita</p>
+      </div>
+      <div>
+        <h4>Collegamenti</h4>
+        <p><a href="#prenota">Disponibilità</a><br><a href="#guida">Guida</a><br><a href="#gestisci">La mia prenotazione</a><br><a href="admin.html">Area gestione</a></p>
+      </div>
+    </div>
+    <div class="bottom"><span>© <span id="year"></span> Centrale del Latte di Torino · Logistica & Trasporti</span><span>Piattaforma realizzata da Adrian Dodita</span></div>
+  </div>
+</footer>
+
+<!-- Dialog prenotazione -->
+<dialog id="bookDlg" aria-labelledby="bookTitle">
+  <form id="bookForm" novalidate>
+    <div class="dlg-head">
+      <div><h3 id="bookTitle">Nuova prenotazione</h3><div class="muted small" id="bookWhen"></div></div>
+      <button type="button" class="x" data-close aria-label="Chiudi">×</button>
+    </div>
+    <div class="dlg-body">
+      <div id="bookError"></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="grid-2">
+        <div class="field"><label class="req" for="fOp">Operazione</label>
+          <select id="fOp" name="operation"><option value="scarico">Scarico</option><option value="carico">Carico</option><option value="scarico_carico">Scarico + Carico</option></select></div>
+        <div class="field"><label class="req" for="fSite">Sito di provenienza</label><input id="fSite" name="site" list="sitesList" required placeholder="Es. stabilimento / deposito del gruppo"><datalist id="sitesList"></datalist></div>
+        <div class="field"><label class="req" for="fContact">Referente</label><input id="fContact" name="contact" required placeholder="Nome e cognome" autocomplete="name"></div>
+        <div class="field"><label class="req" for="fEmail">Email referente</label><input id="fEmail" name="email" type="email" required placeholder="nome@azienda.it" autocomplete="email"></div>
+        <div class="field"><label for="fPhone">Telefono referente</label><input id="fPhone" name="phone" type="tel" placeholder="+39 ..." autocomplete="tel"></div>
+        <div class="field"><label for="fCount" class="req">Numero di bilici in questa fascia</label><select id="fCount"></select></div>
+      </div>
+      <div id="trucks"></div>
+      <div class="grid-2">
+        <div class="field"><label for="fGoods">Merce / descrizione carico</label><input id="fGoods" name="goods" placeholder="Es. latte crudo, imballi, prodotto finito…"></div>
+        <div class="field"><label for="fPallets">N. pallet (totale)</label><input id="fPallets" name="pallets" type="number" min="0" max="99" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="fNotes">Note per la logistica</label><textarea id="fNotes" name="notes" placeholder="Documenti, temperature, esigenze particolari…"></textarea></div>
+      <label class="check"><input type="checkbox" name="privacy" id="fPrivacy"> <span>Confermo che i dati inseriti sono corretti e acconsento al loro trattamento ai soli fini della gestione dei trasporti.</span></label>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-ghost" data-close>Annulla</button>
+      <button type="submit" class="btn btn-primary" id="bookSubmit">Conferma prenotazione</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog esito / slot occupato -->
+<dialog id="infoDlg" aria-labelledby="infoTitle">
+  <div class="dlg-head"><h3 id="infoTitle"></h3><button type="button" class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="dlg-body" id="infoBody"></div>
+  <div class="dlg-foot no-print" id="infoFoot"></div>
+</dialog>
+
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

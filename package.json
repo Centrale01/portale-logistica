@@ -1,0 +1,13 @@
+{
+  "name": "portale-logistica-cdl-torino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portale prenotazione slot di carico/scarico - Logistica e Trasporti, Centrale del Latte di Torino",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/api.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

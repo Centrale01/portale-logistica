@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area gestione — Logistica CdL Torino</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-cdl-torino.png" alt="Centrale del Latte di Torino"><span class="brand-text"><strong>Area gestione</strong><span>Logistica & Trasporti</span></span></a>
+    <nav class="nav" style="display:flex">
+      <a href="index.html">Vai al portale</a>
+      <button class="btn btn-ghost btn-sm hidden" id="logout">Esci</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:4rem">
+  <!-- LOGIN -->
+  <div id="loginView" class="login-box card">
+    <h2 style="font-size:1.5rem">Accesso responsabile</h2>
+    <p class="muted">Area riservata alla gestione logistica.</p>
+    <div id="loginErr"></div>
+    <form id="loginForm">
+      <div class="field"><label for="pw" class="req">Password</label><input id="pw" type="password" autocomplete="current-password" required autofocus></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Accedi</button>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="appView" class="hidden">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="plan">Planning giornaliero</button>
+      <button class="tab" data-tab="list">Elenco viaggi / Export</button>
+      <button class="tab" data-tab="settings">Impostazioni</button>
+    </div>
+
+    <!-- PLANNING -->
+    <div id="tab-plan">
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm" id="dPrev">‹</button>
+        <input type="date" id="dDate">
+        <button class="btn btn-ghost btn-sm" id="dNext">›</button>
+        <button class="btn btn-ghost btn-sm" id="dToday">Oggi</button>
+        <span id="dLabel" class="range"></span>
+        <button class="btn btn-accent btn-sm" id="addExtra" style="margin-left:auto">+ Trasporto extra</button>
+        <button class="btn btn-ghost btn-sm" id="printDay">Stampa</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="scroll" id="planWrap"></div>
+      <p class="small muted" style="margin-top:.6rem">Clicca una casella vuota per riservare o inserire un viaggio, clicca un viaggio per modificarne stato e dati.</p>
+    </div>
+
+    <!-- ELENCO -->
+    <div id="tab-list" class="hidden">
+      <div class="toolbar">
+        <label class="sr-only" for="lFrom">Dal</label><input type="date" id="lFrom">
+        <label class="sr-only" for="lTo">Al</label><input type="date" id="lTo">
+        <button class="btn btn-primary btn-sm" id="lLoad">Carica</button>
+        <input type="search" id="lFilter" placeholder="Filtra (targa, sito, vettore…)" style="max-width:260px">
+        <button class="btn btn-ghost btn-sm" id="lCsv" style="margin-left:auto">Esporta CSV</button>
+      </div>
+      <div class="scroll" id="listWrap"><div class="board-empty">Seleziona un intervallo e premi «Carica».</div></div>
+    </div>
+
+    <!-- IMPOSTAZIONI -->
+    <div id="tab-settings" class="hidden">
+      <form id="cfgForm" class="card" style="max-width:860px">
+        <h3>Fasce orarie e capacità</h3>
+        <div class="grid-4">
+          <div class="field"><label>Inizio</label><input type="time" name="slotStart"></div>
+          <div class="field"><label>Fine</label><input type="time" name="slotEnd"></div>
+          <div class="field"><label>Durata slot</label><select name="slotMinutes"><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select></div>
+          <div class="field"><label>Baie per fascia</label><input type="number" name="docks" min="1" max="20"></div>
+        </div>
+        <div class="field"><label>Giorni operativi</label><div id="wdays" style="display:flex;flex-wrap:wrap;gap:1rem"></div></div>
+        <div class="grid-3">
+          <div class="field"><label>Preavviso minimo (ore)</label><input type="number" name="minNoticeHours" min="0" max="168"></div>
+          <div class="field"><label>Prenotabile fino a (giorni)</label><input type="number" name="maxDaysAhead" min="1" max="365"></div>
+        </div>
+        <div class="field"><label>Giorni di chiusura (uno per riga, formato AAAA-MM-GG)</label><textarea name="closedDates" placeholder="2026-12-25&#10;2026-12-26"></textarea></div>
+        <h3 style="margin-top:1.5rem">Informazioni del portale</h3>
+        <div class="field"><label>Siti del gruppo (uno per riga: appaiono come suggerimenti nel modulo)</label><textarea name="sites" placeholder="Centrale del Latte di Vicenza&#10;Centrale del Latte di Italia"></textarea></div>
+        <div class="field"><label>Avviso in evidenza (lascia vuoto per nasconderlo)</label><input name="announcement" maxlength="400"></div>
+        <div class="grid-3">
+          <div class="field"><label>Indirizzo stabilimento</label><input name="plantAddress"></div>
+          <div class="field"><label>Telefono logistica</label><input name="contactPhone"></div>
+          <div class="field"><label>Email logistica</label><input name="contactEmail" type="email"></div>
+        </div>
+        <div id="cfgMsg"></div>
+        <button class="btn btn-primary" type="submit">Salva impostazioni</button>
+        <p class="small muted" style="margin-top:.8rem">Le modifiche a orari e baie non spostano le prenotazioni già registrate.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- Dialog inserimento -->
+<dialog id="addDlg">
+  <form id="addForm" novalidate>
+    <div class="dlg-head"><div><h3 id="addTitle">Nuovo inserimento</h3><div class="muted small" id="addWhen"></div></div><button type="button" class="x" data-close>×</button></div>
+    <div class="dlg-body">
+      <div id="addErr"></div>
+      <div class="grid-3">
+        <div class="field"><label>Tipo</label><select name="type" id="aType"><option value="extra">Trasporto extra</option><option value="blocco">Blocco / riserva slot</option></select></div>
+        <div class="field"><label>Data</label><input type="date" name="date" id="aDate" required></div>
+        <div class="field"><label>Fascia</label><select name="time" id="aTime"></select></div>
+      </div>
+      <div id="extraFields">
+        <div class="grid-2">
+          <div class="field"><label>Operazione</label><select name="operation"><option value="scarico">Scarico</option><option value="carico">Carico</option><option value="scarico_carico">Scarico + Carico</option></select></div>
+          <div class="field"><label>Sito di provenienza</label><input name="site" list="adSites"><datalist id="adSites"></datalist></div>
+          <div class="field"><label>Referente</label><input name="contact"></div>
+          <div class="field"><label>Email (facoltativa)</label><input name="email" type="email"></div>
+          <div class="field"><label>Telefono</label><input name="phone"></div>
+          <div class="field"><label>N. bilici</label><select id="aCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        </div>
+        <div id="aTrucks"></div>
+        <div class="grid-2">
+          <div class="field"><label>Merce</label><input name="goods"></div>
+          <div class="field"><label>Pallet</label><input name="pallets" type="number" min="0" max="99"></div>
+        </div>
+        <label class="check" style="margin-bottom:1rem"><input type="checkbox" name="overCapacity"> <span>Inserisci <strong>oltre capacità</strong> (non occupa una baia: usa solo se la fascia è già piena)</span></label>
+      </div>
+      <div id="blockFields" class="hidden"><div class="field"><label>N. baie da riservare</label><input type="number" name="count" min="1" value="1"></div></div>
+      <div class="field"><label>Note</label><textarea name="notes"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn btn-ghost" data-close>Annulla</button><button class="btn btn-primary" type="submit">Salva</button></div>
+  </form>
+</dialog>
+
+<!-- Dialog dettaglio -->
+<dialog id="detDlg">
+  <div class="dlg-head"><div><h3 id="detTitle"></h3><div class="muted small" id="detSub"></div></div><button type="button" class="x" data-close>×</button></div>
+  <div class="dlg-body" id="detBody"></div>
+  <div class="dlg-foot"><button class="btn btn-danger" id="detDel">Elimina</button><button class="btn btn-ghost" data-close>Chiudi</button><button class="btn btn-primary" id="detSave">Salva modifiche</button></div>
+</dialog>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
