@@ -29,7 +29,7 @@
     $("#factNotice").textContent = c.minNoticeHours ? `${c.minNoticeHours} h` : "Nessuno";
     if (c.announcement) { $("#announceText").textContent = c.announcement; $("#announce").classList.remove("hidden"); }
     $("#sitesList").innerHTML = c.sites.map((s) => `<option value="${esc(s)}">`).join("");
-    const contacts = [`Responsabile: Adrian Dodita`];
+    const contacts = [`Ufficio Logistica e Trasporti`];
     if (c.contactPhone) contacts.push(`Tel. <a href="tel:${esc(c.contactPhone)}">${esc(c.contactPhone)}</a>`);
     if (c.contactEmail) contacts.push(`<a href="mailto:${esc(c.contactEmail)}">${esc(c.contactEmail)}</a>`);
     if (c.plantAddress) contacts.push(esc(c.plantAddress));
